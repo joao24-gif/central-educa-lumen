@@ -140,6 +140,43 @@ textarea:focus,input:focus,select:focus{box-shadow:0 0 0 3px rgba(212,175,55,.15
 .bub{max-width:88%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;font-size:14.5px;line-height:1.55}
 .bub.me{align-self:flex-end;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.3);border-bottom-right-radius:4px}
 .bub.ai{align-self:flex-start;background:var(--elev);border:1px solid var(--line);border-bottom-left-radius:4px}
+/* === Pro layout layer === */
+:root{--r:12px;--sh:0 1px 2px rgba(0,0,0,.25),0 8px 24px -12px rgba(0,0,0,.35)}
+:root[data-theme="light"]{--sh:0 1px 2px rgba(28,26,21,.06),0 8px 24px -14px rgba(28,26,21,.18)}
+body{font-size:15px;line-height:1.55;overflow-x:hidden}
+h1{font-size:24px;letter-spacing:-.015em}h2{font-size:20px}
+.sub{font-size:13px}
+.wrap{max-width:1120px;padding:0 16px calc(48px + env(safe-area-inset-bottom,0px))}
+.top{position:sticky;top:0;z-index:12;margin:0 -16px 8px;padding:12px 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.ttl{min-width:0}.ttl>div{min-width:0}
+#pt1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pt2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#np{top:calc(100% + 8px);right:16px;width:min(360px,calc(100vw - 32px))}
+.card{padding:18px;margin-bottom:14px}
+.card h2:first-child,.card h3:first-child{margin-top:0}
+#gradeCard .row{justify-content:space-between}
+#gradeCard select{min-width:140px}
+.subjects{gap:10px}
+.sb{padding:12px 14px}
+.go,.sb,select,button{border-radius:10px}
+.go{padding:10px 20px;min-height:44px}
+textarea,input[type=text],input[type=date],select{font-size:16px}
+#board{max-height:min(60vh,560px)}
+.bub{max-width:min(88%,680px)}
+#side{width:248px;padding:20px 12px}
+#nav .sb{font-size:14px;min-height:40px}
+@media (max-width:699px){
+ h1{font-size:20px}.sub{font-size:12px}
+ .chip{display:none}
+ .card{padding:16px;border-radius:12px}
+ .row>.go,.row>.sb{flex:1 1 auto}
+ .kpis .big{font-size:24px}
+ .ill{width:72px}
+ .bub{max-width:92%}
+}
+@media (min-width:700px){.wrap{padding:0 28px 64px}.top{margin:0 -28px 12px;padding:14px 28px}#np{right:28px}.card{padding:22px}}
+@media (min-width:960px){.main{margin-left:248px}.wrap{padding:0 40px 72px}.top{margin:0 -40px 16px;padding:18px 40px}#np{right:40px}h1{font-size:28px}}
+@media (min-width:1280px){#progCard,#gradeCard{display:inline-block;vertical-align:top;width:calc(50% - 8px)}#progCard{margin-right:12px}}
 </style>
 </head>
 <body>
