@@ -841,7 +841,12 @@ function renderApp(){
     var kr=el("div","row");kr.style.marginTop="8px";
     var kb=el("button","go","Enviar");kb.type="button";kb.addEventListener("click",sendBoard);
     var kc=el("button","sb","Limpar histórico");kc.type="button";kc.addEventListener("click",clearBoard);
-    kr.appendChild(kb);kr.appendChild(kc);k.appendChild(kr);
+    var ks=el("button","sb","Salvar histórico");ks.type="button";ks.addEventListener("click",function(){
+      if(!board.length){say("Ainda não há perguntas para salvar.");return}
+      var t="Lumen · Histórico do Professor IA\n"+new Date().toLocaleString("pt-BR")+"\n\n"+board.slice().reverse().map(function(it){return "Pergunta: "+(it.q||"")+"\nResposta: "+(it.a||"")}).join("\n\n");
+      var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));a.download="historico-professor-ia-"+dk()+".txt";document.body.appendChild(a);a.click();a.remove();say("Histórico salvo");
+    });
+    kr.appendChild(kb);kr.appendChild(ks);kr.appendChild(kc);k.appendChild(kr);
     var bd=el("div");bd.id="board";bd.setAttribute("aria-live","polite");k.appendChild(bd);
     if(view==='prof'){app.appendChild(k);paintBoard()}
   }
