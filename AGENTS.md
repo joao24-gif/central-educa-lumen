@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Lumen app
+- The app is the standalone page public/lumen.html, shown full-screen by src/routes/index.tsx in an iframe. Why: it is the user's own vanilla-JS file; keep edits inside it.
+- public/lumen-shim.js provides the `window.claude` API the file expects: data in localStorage (per browser), AI via POST /api/ai (src/routes/api/ai.ts, Lovable AI Gateway). Why: the file was written for a host that injected that API.
