@@ -32,3 +32,4 @@ use the editor.
 ## Lumen app
 - The app is the standalone page public/lumen.html, shown full-screen by src/routes/index.tsx in an iframe. Why: it is the user's own vanilla-JS file; keep edits inside it.
 - public/lumen-shim.js provides the `window.claude` API the file expects: data in localStorage (per browser), AI via POST /api/ai (src/routes/api/ai.ts, Lovable AI Gateway). Why: the file was written for a host that injected that API.
+- Lumen AI (view 'ai' in lumen.html) calls POST /api/chat (src/routes/api/chat.ts) with the full thread history; threads saved in localStorage key lumen:ai:threads. Why: multi-turn context without exposing keys.
