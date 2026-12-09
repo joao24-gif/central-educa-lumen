@@ -7,6 +7,7 @@ const Body = z.object({
     .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(20000) }))
     .min(1)
     .max(60),
+  education: z.string().min(1).max(80).optional(),
 });
 
 const SYSTEM =
@@ -21,7 +22,11 @@ export const Route = createFileRoute("/api/chat")({
         try {
           const r = await generateResponse({
             model: "openai/gpt-6-astra",
-            instructions: SYSTEM,
+            instructions:
+              SYSTEM +
+              (parsed.data.education
+                ? `\nQuando a pergunta for escolar, adapte a explicação à etapa informada: ${parsed.data.education}. Não limite as demais conversas a esse contexto.`
+                : ""),
             input: parsed.data.messages.map((m) => ({ role: m.role, content: m.content })),
           });
           let text = "";
