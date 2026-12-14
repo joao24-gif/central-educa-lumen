@@ -555,7 +555,7 @@ var toolJobs={},toolBusy={},toolError={};
 function toolRun(key,prompt){
   if(toolBusy[key])return;
   toolJobs[key]=prompt;toolError[key]='';
-  function put(t){tout[key]=t;var e=$('ao');if(e){e.textContent=t}}
+  function put(t){tout[key]=t;var e=$('ao');if(e&&(key===tool||(key==='lib'&&view==='lib'))){e.textContent=t}}
   if(!sample){toolError[key]='unavailable';put('O assistente não está disponível. Tente novamente quando a conexão voltar.');render();return}
   toolBusy[key]=true;put('Pensando…');render();
   sample(prompt,{modelTier:'quick',cache:false}).then(function(r){
