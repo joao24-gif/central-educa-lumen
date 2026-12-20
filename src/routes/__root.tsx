@@ -80,6 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
+      { name: "google-site-verification", content: "fG30ycKZbZ_HC4ZtfGNUzy3mrAnNorAM4rAm7zjO6ZI" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Central Educa Lumen" },
       { name: "description", content: "Seu conhecimento começa aqui." },
