@@ -1,7 +1,5 @@
-# Auditoria do Central Educa Lumen
-
-- [ ] Reproduzir e corrigir o conflito entre Ferramentas/Tradutor e Lumen AI.
-- [ ] Revisar navegação, persistência, erros, carregamento e acessibilidade.
-- [ ] Ampliar etapas escolares e adaptar os textos pedagógicos da IA.
-- [ ] Completar música para estudo, cursos e módulos centrais sem placeholders.
-- [ ] Validar fluxos no navegador, testes, lint e build; documentar limites.
+# Novidades aprovadas
+- [x] Caderno de erros com filtro, revisão e persistência.
+- [x] Backup validado com confirmação e restauração.
+- [x] Cartão de revisão no Início.
+- [x] Testes automáticos e verificação no celular e computador.

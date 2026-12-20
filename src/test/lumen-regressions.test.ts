@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const source = readFileSync(new URL("../../public/lumen.html", import.meta.url), "utf8");
+const source = readFileSync("public/lumen.html", "utf8");
 
 describe("Lumen regressions", () => {
   it("keeps the study-tools runner separate from the Lumen AI runner", () => {
